@@ -47,7 +47,7 @@ Requires Node.js 18 or newer / Requiere Node.js 18 o superior.
 ## Quick start / Inicio rápido
 
 ```js
-const { miterd, dgeg, plenergy, dgtEv, bonarea, andorra, repsol, ocm } = require('@gasolinaradar/collectors');
+const { miterd, dgeg, plenergy, dgtEv, bonarea, andorra, repsol, ocm, ballenoil } = require('@gasolinaradar/collectors');
 
 const miterdCollector = miterd.createMiterdCollector({ logger });
 const dgegCollector = dgeg.createDgegCollector({ logger });
@@ -57,6 +57,7 @@ const bonareaCollector = bonarea.createBonareaCollector({ logger });
 const andorraCollector = andorra.createAndorraCollector({ logger });
 const repsolCollector = repsol.createRepsolCollector({ logger });
 const ocmCollector = ocm.createOcmCollector({ logger });
+const ballenoilCollector = ballenoil.createBallenoilCollector({ logger });
 
 const esStations = await miterdCollector.fetch({ reportProgress });
 const ptStations = await dgegCollector.fetch({ reportProgress });
@@ -66,6 +67,7 @@ const bonareaStations = await bonareaCollector.fetch({ reportProgress });
 const andorraStations = await andorraCollector.fetch({ reportProgress });
 const repsolStations = await repsolCollector.fetch({ reportProgress });
 const ocmStations = await ocmCollector.fetch({ reportProgress });
+const ballenoilStations = await ballenoilCollector.fetch({ reportProgress });
 ```
 
 ## API
@@ -73,7 +75,7 @@ const ocmStations = await ocmCollector.fetch({ reportProgress });
 Each collector follows the same contract / Cada collector sigue el mismo contrato:
 
 ```js
-{ name: 'miterd' | 'dgeg' | 'plenergy' | 'dgt-ev' | 'bonarea' | 'andorra' | 'repsol' | 'ocm', country: 'ES' | 'PT' | 'AD', fetch(context) }
+{ name: 'miterd' | 'dgeg' | 'plenergy' | 'dgt-ev' | 'bonarea' | 'andorra' | 'repsol' | 'ocm' | 'ballenoil', country: 'ES' | 'PT' | 'AD', fetch(context) }
 ```
 
 ## Station contract / Contrato de estación
@@ -153,6 +155,7 @@ Cada collector vive en **su propio repositorio** y se publica de forma **indepen
 | `andorra` | `@gasolinaradar/andorra-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/andorra-collector) | [repo](https://github.com/gasolinaradar/andorra-collector) | AD |
 | `repsol` | `@gasolinaradar/repsol-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/repsol-collector) | [repo](https://github.com/gasolinaradar/repsol-collector) | ES |
 | `ocm` | `@gasolinaradar/ocm-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/ocm-collector) | [repo](https://github.com/gasolinaradar/ocm-collector) | ES |
+| `ballenoil` | `@gasolinaradar/ballenoil-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/ballenoil-collector) | [repo](https://github.com/gasolinaradar/ballenoil-collector) | ES |
 
 ## Publishing / Publicación
 
@@ -169,6 +172,7 @@ cd ../bonarea-collector && npm publish
 cd ../andorra-collector && npm publish
 cd ../repsol-collector && npm publish
 cd ../ocm-collector && npm publish
+cd ../ballenoil-collector && npm publish
 cd ../collectors && npm publish
 ```
 

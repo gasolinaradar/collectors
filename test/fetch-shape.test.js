@@ -34,6 +34,7 @@ const {
   andorra,
   repsol,
   ocm,
+  ballenoil,
 } = require('../src');
 
 // ---------------------------------------------------------------------------
@@ -630,4 +631,71 @@ test('ocm fetch() returns the normalized shape with connectors and no prices', a
 
   // prices gap: ocm never carries fuel prices
   assert.strictEqual(station.prices, undefined);
+});
+
+// ---------------------------------------------------------------------------
+// ballenoil  -> httpClient.get(url) => HTML pages: index -> station page with JSON-LD
+// ---------------------------------------------------------------------------
+
+test('ballenoil fetch() walks the index and returns the normalized shape', async () => {
+  const stationPath = '/gasolineras/andalucia/almeria/adra/ballenoil-adra/';
+  const jsonLd = {
+    '@type': 'GasStation',
+    name: 'Ballenoil Adra – Calle Carretera del Campillo, 31',
+    url: `https://www.ballenoil.es${stationPath}`,
+    address: {
+      streetAddress: 'Calle Carretera del Campillo, 31',
+      postalCode: '04779',
+      addressLocality: 'Adra',
+      addressRegion: 'Almería',
+    },
+    geo: { latitude: 36.749528, longitude: -2.997028 },
+    openingHoursSpecification: {
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+    paymentAccepted: 'efectivo',
+    amenityFeature: [{ name: 'Autoservicio', value: true }],
+    makesOffer: [
+      { name: 'Gasolina 95', price: '1.229' },
+      // gap: offer without a usable price -> dropped
+      { name: 'Diésel', price: '' },
+    ],
+  };
+  const pages = {
+    '/gasolineras/': `<a href="${stationPath}">x</a>`,
+    [stationPath]: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+  };
+  const httpClient = {
+    async get(url) {
+      return httpResponse(pages[new URL(url).pathname]);
+    },
+  };
+
+  const collector = ballenoil.createBallenoilCollector({
+    httpClient,
+    logger: silentLogger,
+    requestDelayMs: 0,
+    retries: 0,
+  });
+  const stations = await collector.fetch();
+
+  assert.strictEqual(stations.length, 1);
+  const [station] = stations;
+
+  assertNormalizedShape(station, { source: 'ballenoil', country: 'ES' });
+  assert.strictEqual(station.sourceStationId, 'andalucia/almeria/adra/ballenoil-adra');
+  assert.strictEqual(station.name, 'Ballenoil Adra');
+  assert.strictEqual(station.address, 'Calle Carretera del Campillo, 31');
+  assert.strictEqual(station.municipality, 'Adra');
+  assert.strictEqual(station.province, 'Almería');
+  assert.strictEqual(station.postalCode, '04779');
+  assert.strictEqual(station.schedule, '24h');
+  assert.deepStrictEqual(station.services, ['self_service', 'efectivo']);
+  assert.deepStrictEqual(station.location.coordinates, [-2.997028, 36.749528]);
+
+  // prices gap: Ballenoil drops the offer without a price
+  assert.strictEqual(station.prices.gasolina95, 1.229);
+  assert.ok(!('diesel' in station.prices));
 });

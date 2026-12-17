@@ -11,6 +11,7 @@
 | `@gasolinaradar/dgt-ev-collector` | >= 1.1.0 |
 | `@gasolinaradar/bonarea-collector` | >= 1.0.0 |
 | `@gasolinaradar/andorra-collector` | >= 1.0.0 |
+| `@gasolinaradar/ballenoil-collector` | >= 1.0.0 |
 
 Older versions receive no security fixes.
 
