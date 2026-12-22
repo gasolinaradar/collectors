@@ -170,9 +170,9 @@ npm run publish:all
 npm run publish:all -- --only miterd-collector,ocm-collector
 ```
 
-Each repo is cloned fresh into a temp directory, so local checkouts are never touched. Bump each collector's `version` before merging, otherwise it is skipped.
+Works the same from PowerShell, cmd or Linux/macOS shells (plain Node, no bash). Each repo is cloned fresh into a temp directory, so local checkouts are never touched. Bump each collector's `version` before merging, otherwise it is skipped.
 
-Cada repo se clona en un directorio temporal, así que tus copias locales no se tocan. Sube la `version` de cada collector antes de fusionar, si no se omite.
+Funciona igual desde PowerShell, cmd o Linux/macOS (Node puro, sin bash). Cada repo se clona en un directorio temporal, así que tus copias locales no se tocan. Sube la `version` de cada collector antes de fusionar, si no se omite.
 
 ## Legal / Legal
 
