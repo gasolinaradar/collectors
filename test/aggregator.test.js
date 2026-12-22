@@ -67,3 +67,10 @@ test('ballenoil collector matches the normalized contract', () => {
   assert.equal(collector.country, 'ES');
   assert.equal(typeof collector.fetch, 'function');
 });
+
+test('miteco collector matches the normalized contract', () => {
+  const collector = aggregator.miteco.createMitecoCollector({});
+  assert.equal(collector.name, 'miteco');
+  assert.equal(collector.country, 'ES');
+  assert.equal(typeof collector.fetch, 'function');
+});

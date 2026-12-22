@@ -7,6 +7,7 @@ const andorra = require('@gasolinaradar/andorra-collector');
 const repsol = require('@gasolinaradar/repsol-collector');
 const ocm = require('@gasolinaradar/ocm-collector');
 const ballenoil = require('@gasolinaradar/ballenoil-collector');
+const miteco = require('@gasolinaradar/miteco-collector');
 const matching = require('./matching');
 
 module.exports = {
@@ -19,5 +20,6 @@ module.exports = {
   repsol,
   ocm,
   ballenoil,
+  miteco,
   matching,
 };
