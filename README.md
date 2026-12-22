@@ -159,22 +159,20 @@ Cada collector vive en **su propio repositorio** y se publica de forma **indepen
 
 ## Publishing / Publicación
 
-Publish the individual collectors first, then this aggregator:
+Merge the pending PRs of the individual collectors, then publish everything from the latest `origin/main` in one go (collectors first, this aggregator last; versions already on npm are skipped):
 
-Publica primero los collectors individuales y después este agregador:
+Fusiona las PR pendientes de los collectors y publica todo de una vez desde el último `origin/main` (primero los collectors, este agregador al final; se omiten las versiones que ya están en npm):
 
 ```bash
-cd ../miterd-collector && npm publish
-cd ../dgeg-collector && npm publish
-cd ../plenergy-collector && npm publish
-cd ../dgt-ev-collector && npm publish
-cd ../bonarea-collector && npm publish
-cd ../andorra-collector && npm publish
-cd ../repsol-collector && npm publish
-cd ../ocm-collector && npm publish
-cd ../ballenoil-collector && npm publish
-cd ../collectors && npm publish
+npm login
+npm run publish:all -- --dry-run
+npm run publish:all
+npm run publish:all -- --only miterd-collector,ocm-collector
 ```
+
+Each repo is cloned fresh into a temp directory, so local checkouts are never touched. Bump each collector's `version` before merging, otherwise it is skipped.
+
+Cada repo se clona en un directorio temporal, así que tus copias locales no se tocan. Sube la `version` de cada collector antes de fusionar, si no se omite.
 
 ## Legal / Legal
 
