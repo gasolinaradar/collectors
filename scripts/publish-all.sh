@@ -48,7 +48,15 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ $dry_run -eq 0 ]]; then
-  npm whoami >/dev/null 2>&1 || { echo "Not logged in to npm: run 'npm login' first." >&2; exit 1; }
+  if ! npm whoami >/dev/null 2>&1; then
+    echo "Not logged in to npm: run 'npm login' first." >&2
+    if grep -qi microsoft /proc/version 2>/dev/null; then
+      echo "Running inside WSL: it uses its own npm and ~/.npmrc, so a login done in Windows is not visible here. Run 'npm login' from this same WSL shell." >&2
+    elif [[ -n "${WINDIR:-}" || "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* ]]; then
+      echo "If you logged in from PowerShell, 'bash' may be resolving to WSL. Run this script from Git Bash or from a WSL shell where you ran 'npm login'." >&2
+    fi
+    exit 1
+  fi
 fi
 
 work="$(mktemp -d)"
