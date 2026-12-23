@@ -47,7 +47,7 @@ Requires Node.js 18 or newer / Requiere Node.js 18 o superior.
 ## Quick start / Inicio rápido
 
 ```js
-const { miterd, dgeg, plenergy, dgtEv, bonarea, andorra, repsol, ocm, ballenoil } = require('@gasolinaradar/collectors');
+const { miterd, dgeg, plenergy, dgtEv, bonarea, andorra, repsol, ocm, ballenoil, miteco, osm, prixcarburants, petroprix, irve } = require('@gasolinaradar/collectors');
 
 const miterdCollector = miterd.createMiterdCollector({ logger });
 const dgegCollector = dgeg.createDgegCollector({ logger });
@@ -75,7 +75,7 @@ const ballenoilStations = await ballenoilCollector.fetch({ reportProgress });
 Each collector follows the same contract / Cada collector sigue el mismo contrato:
 
 ```js
-{ name: 'miterd' | 'dgeg' | 'plenergy' | 'dgt-ev' | 'bonarea' | 'andorra' | 'repsol' | 'ocm' | 'ballenoil', country: 'ES' | 'PT' | 'AD', fetch(context) }
+{ name: 'miterd' | 'dgeg' | 'plenergy' | 'dgt-ev' | 'bonarea' | 'andorra' | 'repsol' | 'ocm' | 'ballenoil' | 'miteco' | 'osm' | 'prixcarburants' | 'petroprix' | 'irve', country: 'ES' | 'PT' | 'AD' | 'FR', fetch(context) }
 ```
 
 ## Station contract / Contrato de estación
@@ -156,6 +156,11 @@ Cada collector vive en **su propio repositorio** y se publica de forma **indepen
 | `repsol` | `@gasolinaradar/repsol-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/repsol-collector) | [repo](https://github.com/gasolinaradar/repsol-collector) | ES |
 | `ocm` | `@gasolinaradar/ocm-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/ocm-collector) | [repo](https://github.com/gasolinaradar/ocm-collector) | ES |
 | `ballenoil` | `@gasolinaradar/ballenoil-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/ballenoil-collector) | [repo](https://github.com/gasolinaradar/ballenoil-collector) | ES |
+| `miteco` | `@gasolinaradar/miteco-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/miteco-collector) | [repo](https://github.com/gasolinaradar/miteco-collector) | ES |
+| `osm` | `@gasolinaradar/osm-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/osm-collector) | [repo](https://github.com/gasolinaradar/osm-collector) | ES |
+| `prixcarburants` | `@gasolinaradar/prixcarburants-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/prixcarburants-collector) | [repo](https://github.com/gasolinaradar/prixcarburants-collector) | FR |
+| `petroprix` | `@gasolinaradar/petroprix-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/petroprix-collector) | [repo](https://github.com/gasolinaradar/petroprix-collector) | ES |
+| `irve` | `@gasolinaradar/irve-collector` | [npm](https://www.npmjs.com/package/@gasolinaradar/irve-collector) | [repo](https://github.com/gasolinaradar/irve-collector) | FR |
 
 ## Publishing / Publicación
 
