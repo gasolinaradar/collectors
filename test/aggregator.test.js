@@ -74,3 +74,31 @@ test('miteco collector matches the normalized contract', () => {
   assert.equal(collector.country, 'ES');
   assert.equal(typeof collector.fetch, 'function');
 });
+
+test('osm collector matches the normalized contract', () => {
+  const collector = aggregator.osm.createOsmCollector({});
+  assert.equal(collector.name, 'osm');
+  assert.equal(collector.country, 'ES');
+  assert.equal(typeof collector.fetch, 'function');
+});
+
+test('prixcarburants collector matches the normalized contract', () => {
+  const collector = aggregator.prixcarburants.createPrixCarburantsCollector({});
+  assert.equal(collector.name, 'prixcarburants');
+  assert.equal(collector.country, 'FR');
+  assert.equal(typeof collector.fetch, 'function');
+});
+
+test('petroprix collector matches the normalized contract', () => {
+  const collector = aggregator.petroprix.createPetroprixCollector({});
+  assert.equal(collector.name, 'petroprix');
+  assert.equal(collector.country, 'ES');
+  assert.equal(typeof collector.fetch, 'function');
+});
+
+test('irve collector matches the normalized contract', () => {
+  const collector = aggregator.irve.createIrveCollector({});
+  assert.equal(collector.name, 'irve');
+  assert.equal(collector.country, 'FR');
+  assert.equal(typeof collector.fetch, 'function');
+});

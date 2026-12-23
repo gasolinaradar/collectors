@@ -1,7 +1,7 @@
 {
   "name": "@gasolinaradar/collectors",
-  "version": "1.12.0",
-  "description": "Aggregated official @gasolinaradar fuel station collector libraries (miterd, dgeg, plenergy, dgt-ev, bonarea, andorra, repsol, ocm, ballenoil, miteco)",
+  "version": "1.13.0",
+  "description": "Aggregated official @gasolinaradar fuel station collector libraries (miterd, dgeg, plenergy, dgt-ev, bonarea, andorra, repsol, ocm, ballenoil, miteco, osm, prixcarburants, petroprix, irve)",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js"
@@ -37,9 +37,13 @@
     "@gasolinaradar/bonarea-collector": "^1.0.0",
     "@gasolinaradar/dgeg-collector": "^1.0.0",
     "@gasolinaradar/dgt-ev-collector": "^1.6.3",
+    "@gasolinaradar/irve-collector": "^0.1.0",
     "@gasolinaradar/miteco-collector": "^0.1.6",
     "@gasolinaradar/miterd-collector": "^1.0.5",
     "@gasolinaradar/ocm-collector": "^1.1.0",
+    "@gasolinaradar/osm-collector": "^0.1.0",
+    "@gasolinaradar/petroprix-collector": "^0.1.0",
+    "@gasolinaradar/prixcarburants-collector": "^0.1.0",
     "@gasolinaradar/plenergy-collector": "^1.0.0",
     "@gasolinaradar/repsol-collector": "^1.0.0"
   },
