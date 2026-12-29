@@ -17,6 +17,10 @@ const REPOS = [
   'repsol-collector',
   'ocm-collector',
   'ballenoil-collector',
+  'osm-collector',
+  'prixcarburants-collector',
+  'petroprix-collector',
+  'irve-collector',
   'collectors',
 ];
 
